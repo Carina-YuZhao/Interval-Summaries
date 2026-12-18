@@ -116,6 +116,7 @@ FindNestedIntervals <- function(x, y, alpha_levels) {
 NUW <- function(nestedSets, weight = "alpha") {
   lapply(nestedSets, function(set) {
     weights <- if (weight == "alpha") sapply(set, `[[`, "alpha") else rep(1, length(set))
+    if (sum(weights) == 0) weights <- rep(1, length(set))  # set exists at alpha = 0 only
     starts <- sapply(set, function(s) s$interval[1])
     ends <- sapply(set, function(s) s$interval[2])
     c(sum(weights * starts) / sum(weights), sum(weights * ends) / sum(weights))
