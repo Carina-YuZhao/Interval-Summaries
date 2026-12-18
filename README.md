@@ -25,9 +25,7 @@ If you use the code or materials in this repository, please cite:
 | `R/ivd.R` | The interval-valued defuzzification methods: IALC, NUW, DUW, and DU |
 | `synthetic_evaluation.R` | The synthetic data evaluation: Set-1 to Set-8 and the four desirable properties |
 | `results/` | Output of `synthetic_evaluation.R`: the intervals and the property evaluation |
-| `user_study/Questionnaire.pdf` | The user study questionnaire (reproduced version) |
-| `user_study/responses.csv` | Anonymous responses: one row per participant (40), one column per question (8) |
-| `user_study/option_key.csv` | The method shown as option A, B, and C in each question |
+| `user_study/Questionnaire.pdf` | The user study questionnaire |
 
 ## Running the evaluation
 
