@@ -24,10 +24,13 @@ If you use the code or materials in this repository, please cite:
 |---|---|
 | `R/ivd.R` | The interval-valued defuzzification methods: IALC, NUW, DUW, and DU |
 | `synthetic_evaluation.R` | The synthetic data evaluation: Set-1 to Set-8 and the four desirable properties |
+| `extended_synthetic_evaluation.R` | The extended synthetic data evaluation: asymmetric peaks, additive noise, and plateaus |
+| `real_world_example.R` | The real-world example: rail passenger satisfaction with 14 service aspects |
+| `data/rail_satisfaction_intervals.csv` | The interval-valued ratings used in the real-world example, from [ISurvey](https://github.com/Carina-YuZhao/ISurvey) |
 | `results/` | Output of `synthetic_evaluation.R`: the intervals and the property evaluation |
 | `user_study/Questionnaire.pdf` | The user study questionnaire |
 
-## Running the evaluation
+## Running the code
 
 The code needs R with the packages `ggplot2` and `gridExtra`.
 
@@ -35,13 +38,21 @@ The code needs R with the packages `ggplot2` and `gridExtra`.
 install.packages(c("ggplot2", "gridExtra"))
 ```
 
-Run the script from the repository folder:
+Run the scripts from the repository folder:
 
 ```
 Rscript synthetic_evaluation.R
+Rscript extended_synthetic_evaluation.R
+Rscript real_world_example.R
 ```
 
-It writes `Syn_1.png` to `Syn_8.png`, `IVD_values.csv`, and `properties.csv` to `results/`.
+| Script | Figures | Output folder |
+|---|---|---|
+| `synthetic_evaluation.R` | Main synthetic data evaluation | `results/` |
+| `extended_synthetic_evaluation.R` | Paper Figs. 10-12, supplementary Figs. 7-9 | `results/extended_synthetic/` |
+| `real_world_example.R` | Paper Fig. 13, supplementary Fig. 10 | `results/real_world/` |
+
+Each script writes the figures as PNG files and the intervals as `IVD_values.csv`.
 
 ## Using a method
 
